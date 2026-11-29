@@ -1,5 +1,7 @@
 {
   "metric": "NMAE = 1 / (1 + sum(abs(y - prediction)) / sum(y)); higher is better",
+  "scope": "tree_ensemble_only; predates the scratch MLP blend",
+  "blend_provenance": "Task3/notebooks/task-3-monthly-spending-prediction.ipynb section 14.2; Run All writes models/Task3/run_manifest.json with mlp_blend metrics",
   "metric_source": "User-provided project slides, pages 19 and 25",
   "selection_objective": "original-scale MAE; equivalent ranking to NMAE on the same rows",
   "seed": 342,

@@ -23,10 +23,9 @@ reports/experiments/   บันทึกการทดลอง
 ## เริ่มต้นใช้งาน
 
 อ่าน [คู่มือโปรเจกต์](reference/CPE342_PROJECT_GUIDE.md) และตรวจสอบกติกาทางการก่อนพัฒนา
-โครงสร้างพร้อมสำหรับเริ่ม EDA และพัฒนาแต่ละ Task แล้ว ในเครื่องนี้มีข้อมูล Task 1–5
-รวมถึง CSV และโฟลเดอร์ภาพ train/test ของ Task 4 ข้อมูลเหล่านี้ไม่ได้ส่งขึ้น Git
-สมาชิกแต่ละคนต้องดาวน์โหลดและจัดวางข้อมูลในเครื่องของตนเอง
-ยังไม่มี notebook ฝึกโมเดลหรือสคริปต์รวม submission ที่ใช้งานได้
+โค้ดและ notebook ของทั้ง 5 Task อยู่ในโฟลเดอร์ `Task1/`–`Task5/` แล้ว
+ข้อมูลดิบและ CSV ผลทำนายไม่ได้ส่งขึ้น Git สมาชิกต้องจัดวางข้อมูลตาม `data/README.md`
+ก่อนรันแต่ละงาน
 
 อ่าน [คู่มือโครงสร้างและการแบ่ง branch สำหรับทีม](TEAM_GUIDE.md) ก่อนเริ่มงาน
 
@@ -34,11 +33,21 @@ reports/experiments/   บันทึกการทดลอง
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r Task3/requirements.txt
 ```
 
-ไฟล์ requirements เริ่มต้นยังไม่มี dependencies ให้เพิ่มพร้อมระบุเวอร์ชันเมื่อเลือกเครื่องมือที่ใช้จริง
-Dependencies เฉพาะงานให้บันทึกใน `TaskN/requirements.txt`
+เปลี่ยน `Task3` เป็นงานที่ต้องการเพื่อติดตั้ง dependencies ตาม
+`TaskN/requirements.txt` ไฟล์ `requirements.txt` ที่ root เป็นเพียง scaffold
+
+## การทำซ้ำผล Task 2 และ Task 3
+
+| งาน | ขั้นตอน | หลักฐานและข้อจำกัด |
+|---|---|---|
+| Task 2 | ติดตั้ง `Task2/requirements.txt` แล้ว Restart → Run All ใน `Task2/notebooks/task-2-player-segment-classification.ipynb` | Notebook ฝึก LR/XGBoost ใหม่และโหลด TabM จาก `Task2/checkpoints/` ที่ตรวจ SHA256 ก่อนใช้; โค้ดฝึก TabM อยู่ใน `Task2/tabm_training/` และต้องใช้ GPU กับข้อมูลดิบตาม protocol |
+| Task 3 | ติดตั้ง `Task3/requirements.txt` แล้ว Restart → Run All ใน `Task3/notebooks/task-3-monthly-spending-prediction.ipynb` | Notebook ฝึก tree ensemble และ scratch MLP 75/25 แล้วสร้าง `submissions/task3.csv`; `reports/experiments/task3_run_metadata.json` บันทึกเฉพาะ tree ensemble ส่วนผล blend อยู่ใน notebook และ `models/Task3/run_manifest.json` ที่สร้างเมื่อรัน |
+
+ผล audit/holdout เป็นคะแนนประเมินภายใน ไม่ใช่คะแนน Kaggle ราย Task
+อ่านวิธีแบ่งข้อมูล ค่า metric และข้อจำกัดใน README ของแต่ละ Task ก่อนเทียบตัวเลข
 
 ## การทำงานร่วมกัน
 
@@ -64,13 +73,13 @@ git switch -c task1/anti-cheat
 - แต่ละ Task ส่งออก CSV ที่มี `id` และ `taskN` เช่น `id,task1` พร้อมหนึ่งผลทำนายต่อ ID
 - รวมผลด้วย ID ตาม `sample_submission.csv` ทางการ พร้อมรักษาลำดับและชื่อคอลัมน์
 - ยืนยันการจับคู่ ID ของแต่ละชุดข้อมูลก่อนสร้างผลทำนาย ห้ามสมมติว่าลำดับแถวตรงกัน
-- ไม่ commit ข้อมูล โมเดล ผลทำนาย หรือ secrets ซึ่งถูกยกเว้นไว้ใน `.gitignore`
+- ไม่ commit ข้อมูลดิบ ผลทำนาย หรือ secrets ซึ่งถูกยกเว้นไว้ใน `.gitignore`; checkpoint TabM ของ Task 2 เป็นข้อยกเว้นที่เก็บไว้ใน `Task2/checkpoints/` เพื่อทำซ้ำ inference
 - ใช้ pretrained models ได้เฉพาะ Task 4 และไม่ใช้ AutoML
 - Task 5 ต้องยืนยันวิธี fit ข้อมูลกับกติกาทางการก่อน เพราะคู่มือระบุทั้ง test-only และข้อห้ามฝึกบน test
 
-## สถานะเริ่มต้น
+## ข้อจำกัดของชุดส่ง
 
-ขั้นถัดไปคือทำ EDA และ baseline ใน notebook ของแต่ละ Task แล้วเพิ่มสคริปต์รวมและตรวจ submission
-`train.py` และ `predict.py` สามารถแยกเพิ่มภายหลังได้เมื่อจำเป็น ไม่บังคับถ้า notebook รันซ้ำได้ครบ
-ต้องยืนยัน metric ของ Task 2, รูปแบบผลทำนาย Task 4, การจับคู่ submission ID
-และข้อกำหนดการ fit ข้อมูล Task 5 ก่อนดำเนินงานส่วนที่เกี่ยวข้อง
+ผลทำนาย Task 1–3 และ Task 5 สร้างตาม notebook ของแต่ละงาน ส่วน Task 4
+ต้องดาวน์โหลด artifacts ตาม `Task4/ARTIFACTS.md` ก่อนรัน inference
+ไฟล์รวมใน `submissions/` ไม่อยู่ใน Git จึงต้องตรวจรุ่นของไฟล์และการจับคู่ ID
+กับ `data/raw/sample_submission.csv` ทุกครั้งก่อนใช้เป็นหลักฐานประกอบคะแนน

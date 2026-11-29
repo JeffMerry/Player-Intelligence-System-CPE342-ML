@@ -7,7 +7,7 @@
 - ผลทำนาย: `../submissions/task3.csv` คอลัมน์ `id,task3` (และ `task3_predictions_detail.csv` ที่มี `player_id`)
 - ตารางผลระหว่างทางและ run manifest: `../models/Task3/`
 - กราฟ: `../reports/figures/Task3/`
-- บันทึกการทดลอง: `../reports/experiments/task3_spending.md` และ `../reports/experiments/task3_run_metadata.json`
+- บันทึกการทดลอง: `../reports/experiments/task3_spending.md`; `task3_run_metadata.json` บันทึกผล tree ensemble ก่อนเพิ่ม MLP ส่วน `../models/Task3/run_manifest.json` ที่ notebook สร้างเมื่อ Run All มีผล blend ด้วย
 
 ## วิธีรัน
 

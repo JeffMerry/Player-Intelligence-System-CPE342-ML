@@ -11,7 +11,13 @@
 | คำสั่งรัน | `pip install -r Task3/requirements.txt` แล้ว Restart → Run All (CPU ประมาณ 13 นาที) |
 | Environment | Python 3.14.10; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, lightgbm 4.7.0, xgboost 3.4.1, catboost 1.2.10, optuna 5.0.0 |
 | Seed | 342 (split, models, Optuna TPE, bootstrap) |
-| Metadata เต็ม | `reports/experiments/task3_run_metadata.json` |
+| Metadata รอบ tree ensemble | `reports/experiments/task3_run_metadata.json` |
+
+บันทึกด้านบนมาจากรอบ tree ensemble วันที่ 26 พฤศจิกายน 2026 ก่อนเพิ่ม scratch MLP
+notebook รุ่นปัจจุบันมีขั้น 14.2 สำหรับฝึก MLP และผสมผล 75/25; เมื่อ Run All
+จะสร้าง `models/Task3/run_manifest.json` พร้อม `mlp_blend` และ `submissions/task3.csv`
+โดยทั้งสองไฟล์ไม่ถูกติดตามใน Git ตาม `.gitignore` ผล blend ที่บันทึกไว้ใน notebook
+จึงควรอ่านคู่กับโค้ดขั้น 14.2 ไม่ใช่อ่านจาก metadata รอบ tree เพียงไฟล์เดียว
 
 ## เวอร์ชันข้อมูล
 
