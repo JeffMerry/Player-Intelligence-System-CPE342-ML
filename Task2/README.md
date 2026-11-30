@@ -39,7 +39,9 @@ notebook ไม่ฝึก TabM ใหม่ แต่โหลด checkpoint �
 | LR 75% + TabM 25% | 0.753686 | 0.760453 |
 | **LR 65% + TabM 25% + XGB 10%** | **0.754468** | **0.761132** |
 
-OOF ของ blend มาจาก fold models ที่ฝึกบน GPU ระหว่างพัฒนา (notebook รัน OOF เฉพาะ LR) ส่วน audit ถูกดูหลายครั้งระหว่างพัฒนา จึงเป็นการเช็คว่าไม่แย่ลง ไม่ใช่การวัดผลอิสระครั้งแรก
+OOF ของ blend มาจาก fold models ที่ฝึกบน GPU ระหว่างพัฒนา (notebook รัน OOF เฉพาะ LR) แต่ repository ไม่ได้เก็บ fold probabilities ของ blend หรือผลเลือก XGBoost 4 configs จึงยังคำนวณสองส่วนนี้ซ้ำจากไฟล์ที่แนบไม่ได้ ส่วน audit ถูกดูหลายครั้งระหว่างพัฒนา จึงเป็นการเช็คว่าไม่แย่ลง ไม่ใช่การวัดผลอิสระครั้งแรก
+
+Run All บันทึกคำทำนาย LR-only แยกเป็น `models/Task2/task2_predictions_lr.csv` ซึ่ง hash ตรงกับ `task2_run_summary.json`; ผล blend อยู่ใน `models/Task2/task2_predictions.csv` พร้อม hash ใน `task2_blend_summary.json`
 
 ## คะแนน Kaggle
 
